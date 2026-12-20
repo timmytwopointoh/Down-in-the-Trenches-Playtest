@@ -1,0 +1,270 @@
+{
+  "schema": "iron-epoch-campaign-perspectives/1",
+  "chapter": "lantern_coast_01",
+  "sharedLayout": "StoryLayout.json",
+  "objectiveChains": "ObjectiveChains.json",
+  "beats": [
+    "signal_goes_dark",
+    "workshop_call",
+    "junction_stops",
+    "beacon_answers",
+    "crossroads_passage",
+    "coast_report"
+  ],
+  "rules": {
+    "canon": "Fixed map, cast, beat order and surface anchors. Unclaimed factions keep their activity via NPC scene tracks.",
+    "visibility": "The host only sends a private scene to authenticated players of that faction. Do not send opposing scene state, subtitles, sound, or private replay content to other seats. Camera position and a temporary alliance never grant access.",
+    "flashback": "Use seen-only vignettes to connect fixed events. Online viewing does not pause the shared sim; return camera, selection and fog to the owning player. No commands into an off-map cutaway unless the separate scenario explicitly grants them.",
+    "skirmishes": "A player can explicitly attack a spotted hostile anywhere on the map. Use normal visibility, ownership and tactical pact rules. A skirmish neither requires nor triggers the junction's opposed-objective story beat.",
+    "alliance": "Mutual, opt-in, current battle only. Alliance affects hostility and explicitly shared vision, not unit ownership or story-view permissions. Clear all temporary alliances and shared vision before the first frame of the next mission.",
+    "consequences": "Faction objectives determine its own next mission conditions. They never delete or reorder canon beats, and the cause of the inland blackout remains unrevealed.",
+    "missionOutcome": "Wiped out means the host confirms the last eligible mission unit is lost and no scripted reinforcement can recover the force. Wipeout locks orders, awards reduced XP, and marks failure without a completion credit. Objective failure is also possible without a wipeout. Score each seat independently; keep shared canon active even if all players lose."
+  },
+  "layers": {
+    "leviathan_pump_gallery": {
+      "owner": "Leviathan",
+      "kind": "private-off-map",
+      "sites": [
+        "intake_gate",
+        "pressure_gallery",
+        "pier_ladder"
+      ],
+      "links": [
+        [
+          "intake_gate",
+          "pressure_gallery"
+        ],
+        [
+          "pressure_gallery",
+          "pier_ladder"
+        ]
+      ],
+      "exitTo": "pier",
+      "surfaceReturnBy": "crossroads_passage"
+    }
+  },
+  "missions": {
+    "Dominion": {
+      "surface": [
+        "workshop",
+        "crossroads",
+        "inland_relay"
+      ],
+      "goal": "Restore the inland relay and keep it online.",
+      "whatOtherPlayersMissed": "The rail workers look like they are fleeing. Their own mission shows they are saving the crew manifest.",
+      "privateCue": {
+        "beat": "workshop_call",
+        "site": "workshop",
+        "type": "live-cut",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 4.5,
+          "return": 0.7
+        }
+      },
+      "carry": "Repair crew and relay parts",
+      "outcomes": [
+        "Ready for reinforcement",
+        "Emergency repair"
+      ],
+      "objectiveBeats": [
+        "Recover the main workshop crew and get the portable repair parts to the inland relay.",
+        "Repair it along Volt’s isolated alternate feed and hold until the workshop call is answered. The crews crossing the crossroads are a parallel objective, not a second war."
+      ]
+    },
+    "Blackrail": {
+      "surface": [
+        "junction",
+        "crossroads",
+        "workshop",
+        "safe_assembly"
+      ],
+      "goal": "Get both crews to shelter and secure a real junction unload.",
+      "whatOtherPlayersMissed": "Blackrail crosses the workshop yard to get the crew manifest off the red line, not to abandon the front.",
+      "privateCue": {
+        "beat": "junction_stops",
+        "site": "junction",
+        "type": "live-cut",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 4.5,
+          "return": 0.7
+        }
+      },
+      "carry": "Crew manifest and recovered freight",
+      "outcomes": [
+        "Loaded departure",
+        "Crew-only evacuation"
+      ],
+      "objectiveBeats": [
+        "Carry the evacuation manifest into the junction and get both rail crews through.",
+        "Reopen the switch for the freight window, then bring the surviving crews to safe assembly; the same switch is Volt’s isolation point."
+      ]
+    },
+    "Aether": {
+      "surface": [
+        "beacon",
+        "relief_landing",
+        "crossroads",
+        "workshop"
+      ],
+      "goal": "Guide relief into the landing and hold it.",
+      "whatOtherPlayersMissed": "The light dips and comes back. Aether holds the guide bearing but does not know what diverted the power.",
+      "privateCue": {
+        "beat": "beacon_answers",
+        "site": "beacon",
+        "type": "live-cut",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 4.5,
+          "return": 0.7
+        }
+      },
+      "carry": "Relief crew and beacon log",
+      "outcomes": [
+        "Relief landed",
+        "Partial landing"
+      ],
+      "objectiveBeats": [
+        "Confirm the beacon bearing, then move the relief scouts from the beacon to the relief landing.",
+        "Keep the landing open through the beacon dip and guide the arriving escort inland. The cutaway that explains it is not yours."
+      ]
+    },
+    "Volt": {
+      "surface": [
+        "grid_station",
+        "junction",
+        "crossroads",
+        "inland_relay"
+      ],
+      "goal": "Hold the junction circuit long enough for the repair crews to cross.",
+      "whatOtherPlayersMissed": "The relay returns on Dominion’s screen; Volt sees the switching work that kept the second line from going down.",
+      "privateCue": {
+        "beat": "junction_stops",
+        "site": "junction",
+        "type": "seen-flashback",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 4.5,
+          "return": 0.7
+        },
+        "replayAfter": "crossroads_passage"
+      },
+      "carry": "Switchgear and grid log",
+      "outcomes": [
+        "Circuit stable",
+        "Manual bypass"
+      ],
+      "objectiveBeats": [
+        "Bring isolation gear from the grid station to the junction.",
+        "Hold the switch locked until the alternate feed is stable, then reach and hand off to the inland relay; Blackrail needs the same switch open."
+      ]
+    },
+    "Leviathan": {
+      "surface": [
+        "offshore_approach",
+        "pier",
+        "relief_landing",
+        "crossroads",
+        "workshop"
+      ],
+      "goal": "Bring the escort ashore and keep relief moving inland. Optional: save dock machinery in the underwater pressure gallery.",
+      "whatOtherPlayersMissed": "Aether sees a faltering light. Below the pier, Leviathan sees a pressure gate divert the beacon feed; the escort then comes ashore and crosses the same road everyone else saw.",
+      "privateCue": {
+        "beat": "beacon_answers",
+        "site": "pressure_gallery",
+        "type": "private-off-map-cut",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 6,
+          "return": 0.7
+        }
+      },
+      "carry": "Escort survivors and dock machinery",
+      "outcomes": [
+        "Pressure reserve recovered",
+        "Surface escort only"
+      ],
+      "privateLayer": "leviathan_pump_gallery",
+      "objectiveBeats": [
+        "Keep the under-pier pressure gate shut while the escort clears the approach; the beacon dip is this diversion, not the inland blackout.",
+        "Emerge at the same pier and follow the inland route through the crossroads to keep relief moving."
+      ]
+    },
+    "Rustbound": {
+      "surface": [
+        "salvage_yard",
+        "safe_assembly",
+        "crossroads",
+        "workshop"
+      ],
+      "goal": "Recover the boilers and protect the workshop crew.",
+      "whatOtherPlayersMissed": "Others see a salvage cart. Rustbound sees the argument over diverting parts promised to a second workshop.",
+      "privateCue": {
+        "beat": "crossroads_passage",
+        "site": "salvage_yard",
+        "type": "seen-flashback",
+        "timing_s": {
+          "ease": 0.8,
+          "hold": 4.5,
+          "return": 0.7
+        },
+        "replayAfter": "crossroads_passage"
+      },
+      "carry": "Boilers delivered and recovery crew",
+      "outcomes": [
+        "Workshop resupplied",
+        "Salvage retained"
+      ],
+      "objectiveBeats": [
+        "Recover the spare boilers at the salvage yard, then regroup at safe assembly.",
+        "Take the parts through the crossroads to the workshop rather than holding them for the other claimed job."
+      ]
+    }
+  },
+  "mandatoryEncounter": {
+    "id": "battle_for_the_junction",
+    "site": "junction",
+    "pairedFactions": [
+      "Blackrail",
+      "Volt"
+    ],
+    "earliestAfter": "junction_stops",
+    "canon": "After the signal goes red, Blackrail must relieve the junction for its freight-and-evacuation run. Volt must isolate the live circuit at the same switch house so Dominion can restore the inland relay. They need incompatible possession of the shared switch during the same window; their escorts converge because their orders demand it, not because a battle timer fires.",
+    "tacticalAlliancePolicy": "Opposed switch orders create the confrontation, not a forced volley. Negotiate a work window, use the bypass, or deliberately attack a spotted opposing unit under the campaign contact rules. An independent NPC may start a fight only with a valid attack order and the same warning rules as players.",
+    "otherOrders": {
+      "Dominion": "repair the inland relay",
+      "Aether": "guide relief to the landing",
+      "Leviathan": "land the escort, then secure the route inland",
+      "Rustbound": "bring boiler parts to the workshop"
+    },
+    "trigger": {
+      "kind": "opposed-objective-contact",
+      "requires": [
+        "red signal",
+        "living Blackrail escort at the switch throat with a manifest handoff order",
+        "living Volt isolation escort at the same switch throat with a lockout order",
+        "overlapping unresolved claims"
+      ],
+      "npcPlan": "For unclaimed factions, dispatch the named crew and escorts from their canonical approaches once their objective opens. If a human detours or loses their force before contact, an authored relief/watch section takes the failed side’s scene route without reviving the player or erasing failure. If the route cannot be played, fail the fixture rather than fake engagement.",
+      "never": "No time-only battle trigger, no teleporting armies, no changes to the six surface routes."
+    },
+    "competingOrders": {
+      "Blackrail": {
+        "from": "crossroads",
+        "first": "Get the manifest and both rail crews through the switch throat.",
+        "at": "junction",
+        "must": "Claim the junction switch to release the short freight window; then evacuate the crews to safe assembly.",
+        "lose": "The evacuation can still save a crew, but a wrong route or loss of both mission crews is a failure."
+      },
+      "Volt": {
+        "from": "grid_station",
+        "first": "Escort the responders to the junction lockout.",
+        "at": "junction",
+        "must": "Hold the same switch out of service long enough to isolate the short, then hand a live alternate feed to the inland relay.",
+        "lose": "If Blackrail briefly reopens the switch, recover using the manual bypass rather than rewriting what other players witnessed."
+      }
+    }
+  },
+  "openingStaging": "OpeningStaging.json"
+}

@@ -1,0 +1,6 @@
+Crystal River, Florida. Geographic test site centered on the public store on US-19.
+Roads, building footprints and wooded areas: © OpenStreetMap contributors.
+Open Data Commons Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright
+The machine-readable adapted vector dataset is included as features.json. Modern venue names and addresses omitted; the station is reimagined as a fictional steam repair shop.
+Elevation: public-domain U.S. Geological Survey 3D Elevation Program (3DEP), bare earth. The approximate boundary-water mask is retained from Copernicus DEM GLO-30. Source URL, checksum, resolution and attribution are included in terrain.json.
+

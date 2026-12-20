@@ -1,0 +1,848 @@
+{
+  "schema": "iron-epoch-lantern-opening/1",
+  "chapter": "lantern_coast_01",
+  "coordinateSystem": "metres; game X south and Y east",
+  "placementPolicy": {
+    "spawn": "Validate each footprint on loaded terrain and collision before instantiation. Reposition locally within its assigned shoulder if needed; do not seed-scatter squads or block routes.",
+    "civilian": "Unarmed civilians are not factions, targets, combatants or victory units. They report individually into shelter only on valid arrival. Let them yield to field units then continue.",
+    "clutter": "Keep primary route centers unobstructed. Scenic pieces are decorative unless explicitly marked as cover; any cover must still pass runtime path validation."
+  },
+  "factions": {
+    "Dominion": {
+      "site": "workshop",
+      "forwardTo": "crossroads",
+      "groups": [
+        {
+          "id": "workshop_crew",
+          "role": "engineer",
+          "position_m": [
+            573,
+            514
+          ],
+          "slots_m": [
+            [
+              573,
+              514
+            ],
+            [
+              579,
+              513
+            ]
+          ],
+          "facing_site": "workshop",
+          "formation": "repair_party",
+          "count": 2,
+          "storyActor": "workshop_crew"
+        },
+        {
+          "id": "workshop_screen",
+          "role": "infantry",
+          "position_m": [
+            596,
+            522
+          ],
+          "slots_m": [
+            [
+              596,
+              522
+            ],
+            [
+              595,
+              529
+            ],
+            [
+              596,
+              536
+            ]
+          ],
+          "facing_site": "crossroads",
+          "formation": "screen",
+          "count": 3
+        },
+        {
+          "id": "shop_reserve",
+          "role": "signal_crew",
+          "position_m": [
+            564,
+            524
+          ],
+          "slots_m": [
+            [
+              564,
+              524
+            ]
+          ],
+          "facing_site": "workshop",
+          "formation": "reserve",
+          "count": 1
+        }
+      ]
+    },
+    "Blackrail": {
+      "site": "junction",
+      "forwardTo": "crossroads",
+      "groups": [
+        {
+          "id": "manifest_detail",
+          "role": "rail_engineer",
+          "position_m": [
+            687,
+            573
+          ],
+          "slots_m": [
+            [
+              687,
+              573
+            ],
+            [
+              697,
+              578
+            ]
+          ],
+          "facing_site": "junction",
+          "formation": "switch_detail",
+          "count": 2,
+          "storyActor": "junction_workers"
+        },
+        {
+          "id": "platform_screen",
+          "role": "infantry",
+          "position_m": [
+            697,
+            566
+          ],
+          "slots_m": [
+            [
+              697,
+              566
+            ],
+            [
+              704,
+              568
+            ],
+            [
+              709,
+              571
+            ]
+          ],
+          "facing_site": "grid_station",
+          "formation": "staggered_screen",
+          "count": 3
+        },
+        {
+          "id": "freight_marshal",
+          "role": "signal_crew",
+          "position_m": [
+            682,
+            567
+          ],
+          "slots_m": [
+            [
+              682,
+              567
+            ]
+          ],
+          "facing_site": "crossroads",
+          "formation": "marshal",
+          "count": 1
+        }
+      ]
+    },
+    "Aether": {
+      "site": "beacon",
+      "forwardTo": "relief_landing",
+      "groups": [
+        {
+          "id": "beacon_bearing_party",
+          "role": "scout",
+          "position_m": [
+            438,
+            333
+          ],
+          "slots_m": [
+            [
+              438,
+              333
+            ],
+            [
+              439,
+              340
+            ]
+          ],
+          "facing_site": "relief_landing",
+          "formation": "split_pairs",
+          "count": 2,
+          "storyActor": "relief_scouts"
+        },
+        {
+          "id": "beacon_signal_crew",
+          "role": "beacon_engineer",
+          "position_m": [
+            448,
+            326
+          ],
+          "slots_m": [
+            [
+              448,
+              326
+            ]
+          ],
+          "facing_site": "beacon",
+          "formation": "watch",
+          "count": 1
+        },
+        {
+          "id": "landing_watch",
+          "role": "light_infantry",
+          "position_m": [
+            422,
+            523
+          ],
+          "slots_m": [
+            [
+              422,
+              523
+            ],
+            [
+              427,
+              525
+            ]
+          ],
+          "facing_site": "pier",
+          "formation": "screen",
+          "count": 2
+        }
+      ]
+    },
+    "Volt": {
+      "site": "grid_station",
+      "forwardTo": "junction",
+      "groups": [
+        {
+          "id": "switch_response",
+          "role": "grid_engineer",
+          "position_m": [
+            753,
+            708
+          ],
+          "slots_m": [
+            [
+              753,
+              708
+            ],
+            [
+              760,
+              711
+            ]
+          ],
+          "facing_site": "junction",
+          "formation": "work_team",
+          "count": 2,
+          "storyActor": "grid_responders"
+        },
+        {
+          "id": "yard_screen",
+          "role": "infantry",
+          "position_m": [
+            742,
+            714
+          ],
+          "slots_m": [
+            [
+              742,
+              714
+            ],
+            [
+              741,
+              721
+            ],
+            [
+              740,
+              728
+            ]
+          ],
+          "facing_site": "junction",
+          "formation": "line",
+          "count": 3
+        },
+        {
+          "id": "grid_observer",
+          "role": "signal_crew",
+          "position_m": [
+            764,
+            717
+          ],
+          "slots_m": [
+            [
+              764,
+              717
+            ]
+          ],
+          "facing_site": "grid_station",
+          "formation": "reserve",
+          "count": 1
+        }
+      ]
+    },
+    "Leviathan": {
+      "site": "offshore_approach",
+      "forwardTo": "pier",
+      "groups": [
+        {
+          "id": "sea_detail",
+          "role": "patrol_launch",
+          "position_m": [
+            155,
+            538
+          ],
+          "slots_m": [
+            [
+              155,
+              538
+            ],
+            [
+              164,
+              560
+            ]
+          ],
+          "facing_site": "pier",
+          "formation": "escort_pair",
+          "count": 2,
+          "storyActor": "pier_escort"
+        },
+        {
+          "id": "pier_relief",
+          "role": "marine",
+          "position_m": [
+            303,
+            544
+          ],
+          "slots_m": [
+            [
+              303,
+              544
+            ],
+            [
+              307,
+              550
+            ],
+            [
+              304,
+              556
+            ]
+          ],
+          "facing_site": "relief_landing",
+          "formation": "pier_screen",
+          "count": 3
+        },
+        {
+          "id": "landing_crew",
+          "role": "dockhand",
+          "position_m": [
+            295,
+            539
+          ],
+          "slots_m": [
+            [
+              295,
+              539
+            ]
+          ],
+          "facing_site": "pier",
+          "formation": "work_team",
+          "count": 1
+        }
+      ]
+    },
+    "Rustbound": {
+      "site": "salvage_yard",
+      "forwardTo": "safe_assembly",
+      "groups": [
+        {
+          "id": "salvage_crew",
+          "role": "salvager",
+          "position_m": [
+            543,
+            741
+          ],
+          "slots_m": [
+            [
+              543,
+              741
+            ],
+            [
+              549,
+              741
+            ]
+          ],
+          "facing_site": "salvage_yard",
+          "formation": "work_pair",
+          "count": 2,
+          "storyActor": "recovery_crew"
+        },
+        {
+          "id": "loaded_cart",
+          "role": "salvage_cart",
+          "position_m": [
+            553,
+            749
+          ],
+          "slots_m": [
+            [
+              553,
+              749
+            ]
+          ],
+          "facing_site": "safe_assembly",
+          "formation": "cart_slot",
+          "count": 1
+        },
+        {
+          "id": "yard_picketers",
+          "role": "light_infantry",
+          "position_m": [
+            563,
+            738
+          ],
+          "slots_m": [
+            [
+              563,
+              738
+            ],
+            [
+              568,
+              743
+            ],
+            [
+              566,
+              750
+            ]
+          ],
+          "facing_site": "safe_assembly",
+          "formation": "staggered_screen",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "civilianRoutes": [
+    {
+      "id": "pier_shift",
+      "role": "dockworkers leaving for cover",
+      "count": 5,
+      "from": "pier",
+      "to": "relief_landing",
+      "waypoints_m": [
+        [
+          304,
+          563
+        ],
+        [
+          334,
+          565
+        ],
+        [
+          374,
+          566
+        ],
+        [
+          401,
+          559
+        ]
+      ],
+      "release": "pier evacuation bell",
+      "destination": "landing shelter behind the flags"
+    },
+    {
+      "id": "station_porters",
+      "role": "porters reporting with families",
+      "count": 6,
+      "from": "workshop",
+      "to": "safe_assembly",
+      "waypoints_m": [
+        [
+          587,
+          541
+        ],
+        [
+          609,
+          584
+        ],
+        [
+          617,
+          633
+        ],
+        [
+          619,
+          675
+        ]
+      ],
+      "release": "workshop distress call",
+      "destination": "civilian muster point"
+    },
+    {
+      "id": "rail_residents",
+      "role": "station-adjacent residents",
+      "count": 6,
+      "from": "junction",
+      "to": "safe_assembly",
+      "waypoints_m": [
+        [
+          680,
+          591
+        ],
+        [
+          670,
+          625
+        ],
+        [
+          653,
+          664
+        ],
+        [
+          642,
+          689
+        ]
+      ],
+      "release": "red rail signal",
+      "destination": "shelter outer yard"
+    },
+    {
+      "id": "salvage_families",
+      "role": "yard canteen workers",
+      "count": 4,
+      "from": "salvage_yard",
+      "to": "safe_assembly",
+      "waypoints_m": [
+        [
+          561,
+          763
+        ],
+        [
+          582,
+          747
+        ],
+        [
+          608,
+          719
+        ],
+        [
+          622,
+          696
+        ]
+      ],
+      "release": "shelter marshal call",
+      "destination": "shelter canteen entrance"
+    },
+    {
+      "id": "relay_messengers",
+      "role": "outbound relay maintenance workers",
+      "count": 3,
+      "from": "inland_relay",
+      "to": "grid_station",
+      "waypoints_m": [
+        [
+          828,
+          653
+        ],
+        [
+          803,
+          678
+        ],
+        [
+          773,
+          700
+        ],
+        [
+          756,
+          730
+        ]
+      ],
+      "release": "relay blackout",
+      "destination": "covered grid office"
+    }
+  ],
+  "objectiveAssets": [
+    {
+      "id": "pier_berth",
+      "kit": "mooring bollards and boarding ramp",
+      "site": "pier",
+      "position_m": [
+        295,
+        550
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "ladder_hatch",
+      "kit": "closed pressure-gallery access hatch",
+      "site": "pier",
+      "position_m": [
+        290,
+        558
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "coastal_beacon",
+      "kit": "hooded lantern and working shutters",
+      "site": "beacon",
+      "position_m": [
+        448,
+        338
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "bearing_footing",
+      "kit": "two weathered bearing boards",
+      "site": "beacon",
+      "position_m": [
+        439,
+        327
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "guide_flags",
+      "kit": "two spaced guide lanterns",
+      "site": "relief_landing",
+      "position_m": [
+        407,
+        549
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "relief_shelter",
+      "kit": "canvas first-aid shelter",
+      "site": "relief_landing",
+      "position_m": [
+        413,
+        558
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "dispatch_bench",
+      "kit": "loading bench and tagged regulator rack",
+      "site": "workshop",
+      "position_m": [
+        583,
+        525
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "intake_pad",
+      "kit": "numbered incoming parts pad",
+      "site": "workshop",
+      "position_m": [
+        589,
+        532
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "warning_bollard",
+      "kit": "painted direction board and bell",
+      "site": "crossroads",
+      "position_m": [
+        638,
+        552
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "rail_switch",
+      "kit": "interlocking lever protected by a rain hood",
+      "site": "junction",
+      "position_m": [
+        696,
+        581
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "signal_mast",
+      "kit": "rail semaphore on the platform shoulder",
+      "site": "junction",
+      "position_m": [
+        700,
+        577
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "feed_panel",
+      "kit": "switchgear cabinet and test dial",
+      "site": "grid_station",
+      "position_m": [
+        751,
+        722
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "relay_cabinet",
+      "kit": "insulated relay bench and load dial",
+      "site": "inland_relay",
+      "position_m": [
+        840,
+        641
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "recovery_winch",
+      "kit": "yard winch and numbered salvage racks",
+      "site": "salvage_yard",
+      "position_m": [
+        550,
+        751
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    },
+    {
+      "id": "shelter_register",
+      "kit": "muster bench under rain awning",
+      "site": "safe_assembly",
+      "position_m": [
+        628,
+        687
+      ],
+      "footprint_radius_m": 2,
+      "collision": "decorative shell; objective state handled separately"
+    }
+  ],
+  "clutter": [
+    {
+      "id": "bollard_store",
+      "site": "pier",
+      "kit": "coiled ropes and spare dock floats",
+      "position_m": [
+        308,
+        538
+      ],
+      "footprint_radius_m": 3,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "storm_tins",
+      "site": "beacon",
+      "kit": "covered spare oil tins beside low wall",
+      "position_m": [
+        453,
+        319
+      ],
+      "footprint_radius_m": 3,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "landing_stock",
+      "site": "relief_landing",
+      "kit": "folded canvas and tagged crates",
+      "position_m": [
+        412,
+        536
+      ],
+      "footprint_radius_m": 4,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "shop_materials",
+      "site": "workshop",
+      "kit": "angle stock on sawhorses and stacked repair crates",
+      "position_m": [
+        572,
+        532
+      ],
+      "footprint_radius_m": 4,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "crossroads_curb",
+      "site": "crossroads",
+      "kit": "leaning directional sign, empty rain barrel, and curb sack",
+      "position_m": [
+        640,
+        535
+      ],
+      "footprint_radius_m": 3,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "junction_wheels",
+      "site": "junction",
+      "kit": "stacked sleeper ends and two spare rail wheels",
+      "position_m": [
+        713,
+        584
+      ],
+      "footprint_radius_m": 3,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "grid_ceramics",
+      "site": "grid_station",
+      "kit": "failed insulators and cable spools under tarp",
+      "position_m": [
+        761,
+        735
+      ],
+      "footprint_radius_m": 4,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "relay_tools",
+      "site": "inland_relay",
+      "kit": "tools and spare rain baffles behind cabinet",
+      "position_m": [843, 656],
+      "footprint_radius_m": 3,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "sorted_scrap",
+      "site": "salvage_yard",
+      "kit": "sorted fittings, scrap bins, and cart wheel blocks",
+      "position_m": [551, 766],
+      "footprint_radius_m": 4,
+      "collision": "decorative",
+      "roadShoulder": true
+    },
+    {
+      "id": "shelter_water",
+      "site": "safe_assembly",
+      "kit": "covered water cans and folded cots",
+      "position_m": [
+        629,
+        698
+      ],
+      "footprint_radius_m": 4,
+      "collision": "decorative",
+      "roadShoulder": true
+    }
+  ]
+}

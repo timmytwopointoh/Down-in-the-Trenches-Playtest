@@ -1,0 +1,31 @@
+Down in the Trenches — third-party audio attribution
+
+"Thunder.ogg" (thunder recorded in Darwin, Northern Territory, Australia),
+by Bidgee, recorded 10 February 2007.
+Original: https://commons.wikimedia.org/wiki/File:Thunder.ogg
+Creator: https://commons.wikimedia.org/wiki/User:Bidgee
+Licensed under Creative Commons Attribution 3.0 Unported:
+https://creativecommons.org/licenses/by/3.0/
+Adaptations: WarRoomThunderNear, WarRoomThunderDistant and BattlefieldThunder. Edited from
+the recording (excerpted, filtered/EQ, dynamics/level adjustment, fades
+and conversion to PCM); near and distant versions use different sections
+and processing. No endorsement implied.
+
+Down in the Trenches — additional audio attribution
+
+“Gunshot Sounds” by Vincent Sevedge (Tabasco).
+Creator’s upload: https://opengameart.org/content/gunshot-sounds
+Original archive: https://opengameart.org/sites/default/files/sounds.zip
+Archive credits: Copyright (c) 2009 Vincent Sevedge.
+Licensed under Creative Commons Attribution 3.0 Unported:
+https://creativecommons.org/licenses/by/3.0/
+The creator’s upload page labels the archive CC0; the embedded notice grants
+CC BY 3.0. This production follows the attribution terms of the latter.
+Changes: two short recorded transients were excerpted and downmixed, filtered,
+faded, selectively time-shaped and layered with original sound design for the
+close/distant reports. No endorsement implied.
+
+Only the eleven SW_New* shot reports in the RecordedFire/WAV overlay use
+this recording. The three original synthesized impact cues are unchanged.
+
+Lanterns in the Rain (original score) features CC0 instrument recordings from VSCO 2 Community Edition: https://versilian-studios.com/vsco-community/

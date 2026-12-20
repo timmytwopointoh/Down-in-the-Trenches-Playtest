@@ -1,0 +1,368 @@
+{
+  "schema": "iron-epoch-campaign-objective-chains/1",
+  "chapter": "lantern_coast_01",
+  "sharedLayout": "StoryLayout.json",
+  "targetActionPhases": [
+    12,
+    15
+  ],
+  "timing": "A normal debrief opens no earlier than Action 10 once all surviving factions settle their chains. Playtest normal clears in 12-15. At or after Action 25, score evidence on the first ending Action without opposing-faction damage. Confirmed last faction/no survivors can end sooner.",
+  "continuity": "Don't replace the tested compact map or force a fight. Each active faction has an unfinished objective or meaningful support until its debrief. Optional help and competing priorities change difficulty, never veto another seat's ability to finish.",
+  "missions": {
+    "Dominion": [
+      {
+        "id": "restore_shop",
+        "site": "workshop",
+        "verb": "Repair",
+        "task": "Fit the recovered workshop regulator and restore the dispatch bench.",
+        "decision": "The crew can recondition its spare if Rustbound's crate is delayed.",
+        "workTicks": 70,
+        "stage": "opening",
+        "evidence": "installed regulator + powered dispatch bench + eligible repair crew onsite"
+      },
+      {
+        "id": "escort_repair_crew",
+        "site": "crossroads",
+        "verb": "Escort",
+        "task": "Walk the workshop team and its fragile relay regulator through the shared crossroads.",
+        "decision": "Send scouts ahead; if traffic blocks the road, take the sheltered verge with the same waypoint.",
+        "workTicks": 0,
+        "stage": "approach",
+        "evidence": "the same repair crew and loaded regulator reached the shared crossroads"
+      },
+      {
+        "id": "load_test_relay",
+        "site": "inland_relay",
+        "verb": "Commission",
+        "task": "Connect the regulator and hold a successful live-load test.",
+        "decision": "Volt's clean feed makes this easier; use the workshop's portable bypass if isolation fails.",
+        "workTicks": 170,
+        "stage": "pressure",
+        "evidence": "relay load test passed with live voltage and eligible engineer"
+      },
+      {
+        "id": "handover_to_relief",
+        "site": "inland_relay",
+        "verb": "Handoff",
+        "task": "Transfer the live relay to the relief engineer with a stable signal and the surviving repair crew present.",
+        "decision": "Finish on the backup circuit if the main line cuts again; no credit for abandoning the site.",
+        "workTicks": 80,
+        "stage": "resolution",
+        "evidence": "relief engineer accepted stable relay and checked in surviving crew"
+      }
+    ],
+    "Blackrail": [
+      {
+        "id": "mark_evacuees",
+        "site": "junction",
+        "verb": "Manifest",
+        "task": "Account for the two crews and retrieve their manifest when the signal goes red.",
+        "decision": "If one crew cannot be reached, record who is missing; the remaining crew can still earn partial credit.",
+        "workTicks": 60,
+        "stage": "opening",
+        "evidence": "red signal + manifest recovered + crew status verified"
+      },
+      {
+        "id": "marshal_crews",
+        "site": "crossroads",
+        "verb": "Escort",
+        "task": "Escort the crews past the crossing to the workshop yard while the switch team counter-marches.",
+        "decision": "If the road jams, split the convoy and regroup at the workshop without bypassing the crossing.",
+        "workTicks": 0,
+        "stage": "approach",
+        "evidence": "manifest and working crew reached workshop yard via crossroads"
+      },
+      {
+        "id": "dispatch_freight",
+        "site": "junction",
+        "verb": "Dispatch",
+        "task": "Set and verify the switch, then clear the platform for an actual freight movement.",
+        "decision": "Negotiate a short opening, wait out isolation while preparing evacuation, or take another departure; no shots fired by the story beat itself.",
+        "workTicks": 80,
+        "stage": "pressure",
+        "evidence": "recorded freight movement past the reopened physical switch or a confirmed lost departure"
+      },
+      {
+        "id": "clear_safe_assembly",
+        "site": "safe_assembly",
+        "verb": "Evacuate",
+        "task": "Get the working crews and their manifest into safe assembly via the workshop and unload survivors into shelter.",
+        "decision": "If freight is lost, perform a crew-only evacuation and earn partial credit rather than replaying the encounter.",
+        "workTicks": 80,
+        "stage": "resolution",
+        "evidence": "survivors disembarked at shelter and accepted manifest"
+      }
+    ],
+    "Aether": [
+      {
+        "id": "take_bearings",
+        "site": "beacon",
+        "verb": "Survey",
+        "task": "Send the scouts to observe two coastal bearings from cover without being identified by a nearby rival patrol.",
+        "decision": "Break observation and relocate behind the beacon footing if seen; restart only the interrupted bearing.",
+        "workTicks": 120,
+        "stage": "opening",
+        "evidence": "two paired safe observations verified; reset only the current bearing when detected"
+      },
+      {
+        "id": "establish_landing",
+        "site": "relief_landing",
+        "verb": "Mark",
+        "task": "Lay the matched guide marks and confirm the approach after the beacon dips.",
+        "decision": "Keep the two marks visible on a reserve lantern when the primary signal falters.",
+        "workTicks": 70,
+        "stage": "approach",
+        "evidence": "two guide marks aligned with active primary or reserve lamp"
+      },
+      {
+        "id": "confirm_relief",
+        "site": "relief_landing",
+        "verb": "Receive",
+        "task": "Guide the relief craft to a physical landing and account for its cargo at the marked berth.",
+        "decision": "If the berth is obstructed, reserve the next pass while scouts recover the approach marks; there is a finite fallback delivery.",
+        "workTicks": 0,
+        "stage": "pressure",
+        "evidence": "relief craft landed and manifest reconciled at the marked berth"
+      },
+      {
+        "id": "lead_cargo_inland",
+        "site": "workshop",
+        "verb": "Guide",
+        "task": "Get the dispatched relief party through the crossroads to the workshop and signal safe arrival.",
+        "decision": "A scouts-only report records partial success if the relief party can't complete the route.",
+        "workTicks": 70,
+        "stage": "resolution",
+        "evidence": "relief party checked in at workshop via crossroads or scouts filed partial report"
+      }
+    ],
+    "Volt": [
+      {
+        "id": "test_isolation_gear",
+        "site": "grid_station",
+        "verb": "Diagnose",
+        "task": "Test the two feeder readings and collect the proper switch cassette.",
+        "decision": "A faulty reading costs a retest or a spare cassette, not a blind timer.",
+        "workTicks": 80,
+        "stage": "opening",
+        "evidence": "two diagnostic feeder readings plus usable cassette issued"
+      },
+      {
+        "id": "isolate_at_junction",
+        "site": "junction",
+        "verb": "Isolate",
+        "task": "Bring the isolation crew to the switch and maintain a live lockout until the alternate circuit is safe.",
+        "decision": "Blackrail needs the same switch open. Share a brief work window or use the local manual bypass after the safe test; neither choice authorizes automatic combat.",
+        "workTicks": 140,
+        "stage": "approach",
+        "evidence": "switch physically locked or tested bypass isolated under live load"
+      },
+      {
+        "id": "route_field_conductor",
+        "site": "crossroads",
+        "verb": "Route",
+        "task": "Install the protected crossover while passing crews use the same crossing.",
+        "decision": "If a freight passage blocks installation, route the temporary lead under the marked road shoulder.",
+        "workTicks": 90,
+        "stage": "pressure",
+        "evidence": "protected field conductor laid using road shoulder or full crossover"
+      },
+      {
+        "id": "handoff_alternate_feed",
+        "site": "inland_relay",
+        "verb": "Ground",
+        "task": "Have Dominion's crew accept a protected feed and sustain it through a loaded test.",
+        "decision": "If Dominion's team is missing, the local relay watch accepts the test; the unavailable human earns no mission credit from that handoff.",
+        "workTicks": 160,
+        "stage": "resolution",
+        "evidence": "receiver accepted energized feed and completed test under load"
+      }
+    ],
+    "Leviathan": [
+      {
+        "id": "balance_pressure",
+        "site": "pressure_gallery",
+        "verb": "Balance",
+        "task": "Stabilize two pressure readings and divert the coastal feed long enough to get the escort through the intake.",
+        "decision": "Aether sees the beacon dim, but only Leviathan sees why. If pressure spikes, vent the spare chamber, then retry the balance.",
+        "workTicks": 120,
+        "stage": "opening",
+        "evidence": "pressure diversion verified by both gauge readings in private gallery"
+      },
+      {
+        "id": "bring_escort_through_pier",
+        "site": "pier",
+        "verb": "Dock",
+        "task": "Come up at the pier ladder and bring the escort into the marked berth under the prevailing surge.",
+        "decision": "Wait behind the pier head or use the protected inner approach; the physical landing still happens at the same pier.",
+        "workTicks": 0,
+        "stage": "approach",
+        "evidence": "same escort passed the pier ladder and reached pier berth"
+      },
+      {
+        "id": "clear_the_relief_lane",
+        "site": "relief_landing",
+        "verb": "Screen",
+        "task": "Sweep and recheck the lane around Aether's relief craft; get it clear of obstructions.",
+        "decision": "Move obstructions or escort the craft on the lee side, then continue through the canonical crossroads.",
+        "workTicks": 100,
+        "stage": "pressure",
+        "evidence": "marked obstructions cleared and relief craft reported lane safe"
+      },
+      {
+        "id": "protect_final_relief",
+        "site": "workshop",
+        "verb": "Protect",
+        "task": "Bring the relief detail inland and keep its actual supply transfer clear until unloaded.",
+        "decision": "A reserve surface escort preserves a partial ending if the pressure machinery is lost.",
+        "workTicks": 90,
+        "stage": "resolution",
+        "evidence": "actual protected supply transfer unloaded at workshop"
+      }
+    ],
+    "Rustbound": [
+      {
+        "id": "recover_spare_boilers",
+        "site": "salvage_yard",
+        "verb": "Salvage",
+        "task": "Separate two salvage assemblies and winch them into the cart.",
+        "decision": "Work the exposed pile for both pieces or take the sheltered wreck for less carryover. Each piece can be recovered once.",
+        "workTicks": 140,
+        "stage": "opening",
+        "evidence": "two distinct salvage assemblies loaded or verified reduced sheltered wreck"
+      },
+      {
+        "id": "balance_cart_load",
+        "site": "safe_assembly",
+        "verb": "Rig",
+        "task": "Re-rig the cart at safe assembly and choose which package to keep for the second workshop.",
+        "decision": "Deliver both to Dominion to ease its repair, or keep one for later and accept reduced aid on this map.",
+        "workTicks": 70,
+        "stage": "approach",
+        "evidence": "cart rigged and one or both identified packages committed"
+      },
+      {
+        "id": "cross_under_load",
+        "site": "crossroads",
+        "verb": "Tow",
+        "task": "Tow the loaded cart and its handlers through the crossroads to the workshop.",
+        "decision": "Yield to evacuees when the crossing is busy, or use the shoulder; an abandoned cart does not count.",
+        "workTicks": 0,
+        "stage": "pressure",
+        "evidence": "same loaded cart crossed crossroads with eligible tow crew"
+      },
+      {
+        "id": "unload_workshop_parts",
+        "site": "workshop",
+        "verb": "Deposit",
+        "task": "Winch the selected package onto the right workshop pad and account for the salvage crew.",
+        "decision": "Finish with a reduced load for a partial result; a single cart cannot pay twice.",
+        "workTicks": 130,
+        "stage": "resolution",
+        "evidence": "committed package accepted once at designated workshop pad"
+      }
+    ]
+  },
+  "worldInteractions": [
+    {
+      "source": "balance_pressure",
+      "target": "establish_landing",
+      "effect": "Primary beacon light dips during the pressure diversion; Aether sees only signal loss.",
+      "alternate": "Use reserve lantern and confirm guide marks."
+    },
+    {
+      "source": "isolate_at_junction",
+      "target": "dispatch_freight",
+      "effect": "A tested lockout pauses the main departure while Blackrail can actively evacuate crews.",
+      "alternate": "Negotiate a brief clearance or use a later departure; if none survives, crew-only evacuation is partial."
+    },
+    {
+      "source": "dispatch_freight",
+      "target": "isolate_at_junction",
+      "effect": "An authorized clearance breaks the active lockout test while the train occupies the throat.",
+      "alternate": "Finish with the local manual bypass after the failed main-line test."
+    },
+    {
+      "source": "handoff_alternate_feed",
+      "target": "load_test_relay",
+      "effect": "Stable alternate current makes Dominion relay testing easier.",
+      "alternate": "Recondition the workshop spare and use the portable bypass."
+    },
+    {
+      "source": "unload_workshop_parts",
+      "target": "restore_shop",
+      "effect": "Early donated parts reduce later field repair work; a partial parts delivery does not block workshop operations.",
+      "alternate": "Recondition the local spare without waiting for Rustbound."
+    }
+  ],
+  "missionRhythm": [
+    {
+      "actions": [
+        1,
+        3
+      ],
+      "work": "Establish assigned sites; move specialist parties and stage local civilians."
+    },
+    {
+      "actions": [
+        4,
+        7
+      ],
+      "work": "Commit the first real passages, relief transfers and competing junction orders; choose fallback routes when blocked."
+    },
+    {
+      "actions": [
+        8,
+        10
+      ],
+      "work": "Finish live-load tests, recover stalled workers, and carry or transfer remaining supplies."
+    },
+    {
+      "actions": [
+        11,
+        15
+      ],
+      "work": "Resolve failed main approaches with backup equipment or alternate windows; close remaining optional carryover decisions."
+    },
+    {
+      "work": "Use the final contingency window for real evacuations, repaired feeds and deliveries, then seal and score every faction.",
+      "actions": [16, 25]
+    }
+  ],
+  "lateAssignments": {
+    "Dominion": {
+      "from": "inland_relay",
+      "proof": "Recipient physically confirms the regulator or a maintained backup circuit.",
+      "choice": "Hand the finished relay to the relief engineer and send the spare regulator to the workshop, or keep the spare for an emergency restart."
+    },
+    "Blackrail": {
+      "from": "safe_assembly",
+      "proof": "Actual shelter check-in or verified freight manifest.",
+      "choice": "Bring a stranded crew in on foot or load the returned freight for the last departure."
+    },
+    "Aether": {
+      "from": "workshop",
+      "proof": "Safe delivery of the crew or working alternate shore light.",
+      "choice": "Guide a delayed relief crew through the crossings or take the portable beacon light back to the harbor."
+    },
+    "Volt": {
+      "from": "inland_relay",
+      "proof": "Protected crossover holds or spare cassette accepted by its receiver.",
+      "choice": "Keep one crew available to repair the crossover after a freight interruption or escort a spare cassette to the relay."
+    },
+    "Leviathan": {
+      "from": "workshop",
+      "proof": "Supply load received or spare assembly handed over at the pier.",
+      "choice": "Hold a sheltered route for a delayed transfer or bring pressure spares ashore on the returning escort."
+    },
+    "Rustbound": {
+      "from": "workshop",
+      "proof": "A real third-party depot takes the load or crew secures the crate at shelter.",
+      "choice": "Tender a second partial load to the workshop or keep the remaining crate for the next repair job."
+    }
+  },
+  "debriefPhases": {
+    "earlyExit": "last confirmed faction or mutual elimination",
+    "hardCap": 25,
+    "earliest": 10
+  }
+}
