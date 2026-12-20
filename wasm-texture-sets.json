@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "sets": [
+    {"name": "bc", "features": ["texture-compression-bc"], "only": ["IronEpoch/Content/Paks/IronEpoch-Wasm.pak", "IronEpoch/Content/Paks/IronEpoch-Wasm.ucas", "IronEpoch/Content/Paks/IronEpoch-Wasm.utoc"]},
+    {"name": "astc", "features": ["texture-compression-astc"], "folder": "ASTC", "files": ["IronEpoch/Content/Paks/ASTC/IronEpoch-Wasm_ASTC.pak", "IronEpoch/Content/Paks/ASTC/IronEpoch-Wasm_ASTC.ucas", "IronEpoch/Content/Paks/ASTC/IronEpoch-Wasm_ASTC.utoc"]}
+  ]
+}
